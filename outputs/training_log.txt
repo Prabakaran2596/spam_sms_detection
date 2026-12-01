@@ -1,0 +1,57 @@
+Loaded 5171 unique messages
+
+Class distribution:
+ label
+ham     4518
+spam     653
+
+Mean length by class:
+ label
+ham      70.9
+spam    137.7
+
+Train: 4136  Test: 1035  (spam share train 0.126, test 0.127)
+
+=== Multinomial Naive Bayes ===
+              precision    recall  f1-score   support
+
+         ham     0.9934    0.9956    0.9945       904
+        spam     0.9690    0.9542    0.9615       131
+
+    accuracy                         0.9903      1035
+   macro avg     0.9812    0.9749    0.9780      1035
+weighted avg     0.9903    0.9903    0.9903      1035
+
+Confusion matrix [[TN FP] [FN TP]]: [[900, 4], [6, 125]]
+
+=== Logistic Regression ===
+              precision    recall  f1-score   support
+
+         ham     0.9912    0.9967    0.9939       904
+        spam     0.9762    0.9389    0.9572       131
+
+    accuracy                         0.9894      1035
+   macro avg     0.9837    0.9678    0.9756      1035
+weighted avg     0.9893    0.9894    0.9893      1035
+
+Confusion matrix [[TN FP] [FN TP]]: [[901, 3], [8, 123]]
+
+=== Linear SVM ===
+              precision    recall  f1-score   support
+
+         ham     0.9912    0.9978    0.9945       904
+        spam     0.9840    0.9389    0.9609       131
+
+    accuracy                         0.9903      1035
+   macro avg     0.9876    0.9684    0.9777      1035
+weighted avg     0.9903    0.9903    0.9902      1035
+
+Confusion matrix [[TN FP] [FN TP]]: [[902, 2], [8, 123]]
+
+Model comparison:
+                   Model  Accuracy  Precision  Recall  F1-Score
+Multinomial Naive Bayes    0.9903     0.9690  0.9542    0.9615
+             Linear SVM    0.9903     0.9840  0.9389    0.9609
+    Logistic Regression    0.9894     0.9762  0.9389    0.9572
+
+Best model: Multinomial Naive Bayes -> saved to models/spam_model.joblib

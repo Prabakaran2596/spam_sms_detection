@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spam SMS Detection</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #f1f4f9; margin: 0; color: #1f2937; }
+  header { background: #1e3a8a; color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+  main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 18px; }
+  textarea { width: 100%; height: 110px; padding: 10px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 6px; resize: vertical; }
+  button { background: #1e3a8a; color: #fff; border: 0; padding: 10px 22px; border-radius: 6px; font-size: 15px; cursor: pointer; margin-top: 10px; }
+  button:hover { background: #1e40af; }
+  .samples button { background: #e2e8f0; color: #1f2937; font-size: 12px; margin: 4px 4px 0 0; padding: 6px 10px; text-align: left; }
+  .result { border-left: 6px solid; }
+  .spam { border-color: #dc2626; } .ham { border-color: #16a34a; }
+  .label { font-size: 24px; font-weight: 700; }
+  .spam .label { color: #dc2626; } .ham .label { color: #16a34a; }
+  .bar { background: #e5e7eb; border-radius: 6px; height: 14px; overflow: hidden; margin: 8px 0; }
+  .fill { height: 100%; }
+  .meta { font-size: 13px; color: #64748b; word-break: break-word; }
+  .error { color: #dc2626; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Spam SMS Detection System</h1>
+  <p>TF-IDF + {{ info.best_model }} classifier</p>
+</header>
+<main>
+  <div class="card">
+    <form method="post">
+      <label for="message"><strong>Enter an SMS message</strong></label>
+      <textarea id="message" name="message" placeholder="Type or paste a message...">{{ result.message if result else '' }}</textarea>
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+      <button type="submit">Check Message</button>
+    </form>
+    <div class="samples">
+      <p class="meta">Try a sample:</p>
+      {% for s in samples %}
+        <button type="button" onclick="document.getElementById('message').value=this.innerText">{{ s }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if result %}
+  <div class="card result {{ 'spam' if result.is_spam else 'ham' }}">
+    <div class="label">{{ result.label }}</div>
+    <p>Confidence: <strong>{{ result.confidence }}%</strong></p>
+    <div class="bar"><div class="fill" style="width: {{ result.spam_probability }}%; background: #dc2626;"></div></div>
+    <p class="meta">Spam probability: {{ result.spam_probability }}%</p>
+    <p class="meta">Pre-processed text: <em>{{ result.cleaned_text or '(empty after cleaning)' }}</em></p>
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <strong>Model performance (test set)</strong>
+    <table>
+      <tr><td>Accuracy</td><td>{{ '%.2f' % (info.metrics.Accuracy * 100) }}%</td></tr>
+      <tr><td>Precision (spam)</td><td>{{ '%.2f' % (info.metrics.Precision * 100) }}%</td></tr>
+      <tr><td>Recall (spam)</td><td>{{ '%.2f' % (info.metrics.Recall * 100) }}%</td></tr>
+      <tr><td>F1-Score (spam)</td><td>{{ '%.2f' % (info.metrics['F1-Score'] * 100) }}%</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

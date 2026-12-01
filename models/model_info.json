@@ -1,0 +1,12 @@
+{
+  "best_model": "Multinomial Naive Bayes",
+  "metrics": {
+    "Model": "Multinomial Naive Bayes",
+    "Accuracy": 0.9903,
+    "Precision": 0.969,
+    "Recall": 0.9542,
+    "F1-Score": 0.9615
+  },
+  "train_size": 4136,
+  "test_size": 1035
+}
